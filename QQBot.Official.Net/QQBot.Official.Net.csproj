@@ -19,7 +19,7 @@
     <Description>面向腾讯 QQ 官方机器人平台的社区 .NET SDK。支持 HTTP API 与 WebSocket 网关，通过 .NET 事件或 IObservable 接收通知。非腾讯官方出品。</Description>
     <PackageTags>QQ;QQBot;Chatbot;SDK;WebSocket;CSharp</PackageTags>
     <RepositoryType>git</RepositoryType>
-    <RepositoryUrl>https://gitee.com/lnsyzjw/qqbot.-official.-net</RepositoryUrl>
+    <RepositoryUrl>https://github.com/1609676823/QQBot.Official.Net</RepositoryUrl>
     <PackageProjectUrl>$(RepositoryUrl)</PackageProjectUrl>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageReadmeFile>README.md</PackageReadmeFile>
