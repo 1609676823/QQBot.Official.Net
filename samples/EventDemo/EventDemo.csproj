@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+    <!-- 示例只声明可运行的目标；.NET Standard 仅用于 SDK 类库。 -->
+    <TargetFrameworks>net10.0;net9.0;net8.0;net7.0;net6.0;net5.0;net481;net48;net472;net471;net47;net462</TargetFrameworks>
+    <LangVersion>latest</LangVersion>
+    <!-- 已结束官方支持的目标仅为兼容现有应用保留。 -->
+    <CheckEolTargetFramework>false</CheckEolTargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <!-- 引用程序集使旧 .NET Framework 目标不依赖本机安装对应的开发包。 -->
+  <ItemGroup Condition="'$(TargetFrameworkIdentifier)' == '.NETFramework'">
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+    <Reference Include="System.Net.Http" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../QQBot.Official.Net/QQBot.Official.Net.csproj" />
+  </ItemGroup>
+</Project>

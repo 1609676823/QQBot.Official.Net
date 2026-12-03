@@ -1,0 +1,51 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0;net9.0;net8.0;net7.0;net6.0;net5.0;net481;net48;net472;net471;net47;net462;netstandard2.1;netstandard2.0</TargetFrameworks>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>12.0</LangVersion>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <WarningsAsErrors>$(WarningsAsErrors);CS1570;CS1572;CS1573;CS1574;CS1584;CS1587;CS1591;CS1710;CS1711;CS1712</WarningsAsErrors>
+  </PropertyGroup>
+
+  <!-- Version 同时供程序集与 NuGet 使用。 -->
+  <PropertyGroup>
+    <PackageId>QQBot.Official.Net</PackageId>
+    <Version>1.0.0</Version>
+    <Title>QQBot.Official.Net</Title>
+    <Product>QQBot.Official.Net</Product>
+    <Authors>QQBot.Official.Net contributors</Authors>
+    <Copyright>Copyright (c) 2026 QQBot.Official.Net contributors</Copyright>
+    <Description>面向腾讯 QQ 官方机器人平台的社区 .NET SDK。支持 HTTP API 与 WebSocket 网关，通过 .NET 事件或 IObservable 接收通知。非腾讯官方出品。</Description>
+    <PackageTags>QQ;QQBot;Chatbot;SDK;WebSocket;CSharp</PackageTags>
+    <RepositoryType>git</RepositoryType>
+    <RepositoryUrl>https://gitee.com/lnsyzjw/qqbot.-official.-net</RepositoryUrl>
+    <PackageProjectUrl>$(RepositoryUrl)</PackageProjectUrl>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageReleaseNotes>首个正式版，包含网关鉴权与心跳、业务事件、HTTP 查询、消息发送和管理操作。</PackageReleaseNotes>
+    <IsPackable>true</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="../README.md" Pack="true" PackagePath="/" />
+    <None Include="../LICENSE.txt" Pack="true" PackagePath="/" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="QQBot.Official.Net.Tests" />
+  </ItemGroup>
+
+  <!-- .NET 6 起自带 JsonNode；.NET 5 使用有 netcoreapp3.1 资产的兼容包。 -->
+  <ItemGroup Condition="'$(TargetFramework)' == 'net5.0'">
+    <PackageReference Include="System.Text.Json" Version="6.0.11" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(TargetFrameworkIdentifier)' == '.NETFramework' Or '$(TargetFrameworkIdentifier)' == '.NETStandard'">
+    <PackageReference Include="System.Text.Json" Version="11.0.0" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(TargetFrameworkIdentifier)' == '.NETFramework'">
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+    <PackageReference Include="System.Net.Http.WinHttpHandler" Version="11.0.0" />
+    <Reference Include="System.Net.Http" />
+  </ItemGroup>
+</Project>

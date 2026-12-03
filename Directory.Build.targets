@@ -1,0 +1,34 @@
+<Project>
+  <!-- 第 4、5、6 项：按工程身份检查。不要拿待验证的 OutputType 或 IsTestProject 来决定是否检查。 -->
+  <PropertyGroup>
+    <_QQProjectRole Condition="'$(MSBuildProjectName)' == 'QQBot.Official.Net'">SDK</_QQProjectRole>
+    <_QQProjectRole Condition="'$(MSBuildProjectName)' == 'QQBot.Official.Net.Tests'">Tests</_QQProjectRole>
+    <_QQProjectRole Condition="'$(MSBuildProjectName)' == 'EventDemo' Or '$(MSBuildProjectName)' == 'ObservableDemo'">Sample</_QQProjectRole>
+  </PropertyGroup>
+  <Target Name="ValidateQQBotTargetFrameworks" BeforeTargets="PrepareForBuild"
+          Condition="'$(MSBuildProjectExtension)' == '.csproj' And '$(_QQProjectRole)' != ''">
+    <Error Code="QQTFM002" Condition="'$(_QQProjectRole)' == 'Sample' And '$(OutputType)' != 'Exe'"
+           Text="$(MSBuildProjectName)：开发要求第 5 项要求示例为控制台可执行工程（OutputType=Exe）。" />
+    <Error Code="QQTFM003" Condition="'$(_QQProjectRole)' == 'Tests' And '$(IsTestProject)' != 'true'"
+           Text="$(MSBuildProjectName)：开发要求第 6 项要求 IsTestProject=true，以便执行测试。" />
+    <PropertyGroup>
+      <_QQRunnable>net10.0;net9.0;net8.0;net7.0;net6.0;net5.0;net481;net48;net472;net471;net47;net462</_QQRunnable>
+      <_QQRequired>$(_QQRunnable)</_QQRequired>
+      <_QQRequired Condition="'$(_QQProjectRole)' == 'SDK'">$(_QQRunnable);netstandard2.1;netstandard2.0</_QQRequired>
+    </PropertyGroup>
+    <ItemGroup>
+      <_QQDeclared Include="$(TargetFrameworks)" />
+      <_QQUnique Include="@(_QQDeclared->Distinct())" />
+      <_QQMissing Include="$(_QQRequired)" Exclude="$(TargetFrameworks)" />
+      <_QQExtra Include="$(TargetFrameworks)" Exclude="$(_QQRequired)" />
+    </ItemGroup>
+    <!-- 显式 -f 仅选择一次构建；检查的是工程声明，而非本次内部构建的 $(TargetFramework)。 -->
+    <XmlPeek XmlInputPath="$(MSBuildProjectFullPath)" Query="/Project/PropertyGroup/TargetFramework/text()">
+      <Output TaskParameter="Result" ItemName="_QQSingleTarget" />
+    </XmlPeek>
+    <Error Code="QQTFM004" Condition="'@(_QQDeclared->Count())' != '@(_QQUnique->Count())'"
+           Text="$(MSBuildProjectName)：开发要求第 4 项不允许重复的目标框架。当前声明：$(TargetFrameworks)。" />
+    <Error Code="QQTFM001" Condition="'@(_QQSingleTarget)' != '' Or '@(_QQMissing)' != '' Or '@(_QQExtra)' != ''"
+           Text="$(MSBuildProjectName)：不符合 SDK 开发要求第 4 项。单目标声明=[@(_QQSingleTarget)]；缺少=[@(_QQMissing)]；多出=[@(_QQExtra)]。请检查本工程的 TargetFrameworks。" />
+  </Target>
+</Project>

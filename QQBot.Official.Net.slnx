@@ -1,0 +1,8 @@
+<Solution>
+  <Project Path="QQBot.Official.Net/QQBot.Official.Net.csproj" />
+  <Project Path="QQBot.Official.Net.Tests/QQBot.Official.Net.Tests.csproj" />
+  <Folder Name="/samples/">
+    <Project Path="samples/EventDemo/EventDemo.csproj" />
+    <Project Path="samples/ObservableDemo/ObservableDemo.csproj" />
+  </Folder>
+</Solution>
